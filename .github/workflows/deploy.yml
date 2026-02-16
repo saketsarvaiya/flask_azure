@@ -3,7 +3,7 @@ name: Deploy Flask to Azure from Master
 on:
   push:
     branches:
-      - master   # 👈 important change
+      - main   # 👈 important change
 
 jobs:
   build-and-deploy:
@@ -16,7 +16,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: '3.13'
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -24,5 +24,5 @@ jobs:
       - name: Deploy
         uses: azure/webapps-deploy@v3
         with:
-          app-name: "ugdxdemo"
+          app-name: "flask-azure-2408838"
           publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
